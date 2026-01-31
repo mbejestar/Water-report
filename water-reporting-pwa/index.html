@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Water Report (PWA)</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220"/>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">Water Reporting</header>
+  <main class="wrap">
+    <form id="report-form" class="card" enctype="multipart/form-data">
+      <h1 class="title">Report Issue</h1>
+
+      <label>Name (optional)
+        <input name="name" type="text" class="input" placeholder="Your name">
+      </label>
+      <label>Contact (optional)
+        <input name="contact" type="text" class="input" placeholder="Phone or email">
+      </label>
+      <label class="row">
+        <input name="consent" type="checkbox"> <span>I consent to be contacted</span>
+      </label>
+
+      <label>Location
+        <input id="location_text" name="location_text" class="input" placeholder="Street / area">
+      </label>
+      <div class="row gap">
+        <button id="btn-gps" type="button" class="btn">Use GPS</button>
+        <span class="muted">or tap on the map</span>
+      </div>
+      <div id="map" class="map"></div>
+      <input type="hidden" name="lat" id="lat">
+      <input type="hidden" name="lng" id="lng">
+
+      <div class="grid">
+        <label>Color
+          <select name="color" class="input">
+            <option value="none">None</option><option value="mild">Mild</option><option value="strong">Strong</option>
+          </select>
+        </label>
+        <label>Smell
+          <select name="smell" class="input">
+            <option value="none">None</option><option value="mild">Mild</option><option value="strong">Strong</option>
+          </select>
+        </label>
+        <label>Taste
+          <select name="taste" class="input">
+            <option value="none">None</option><option value="mild">Mild</option><option value="strong">Strong</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="chips">
+        <legend>Symptoms</legend>
+        <label class="chip"><input type="checkbox" value="nausea" class="symptom"> nausea</label>
+        <label class="chip"><input type="checkbox" value="diarrhea" class="symptom"> diarrhea</label>
+        <label class="chip"><input type="checkbox" value="vomiting" class="symptom"> vomiting</label>
+        <label class="chip"><input type="checkbox" value="skin_irritation" class="symptom"> skin irritation</label>
+        <label class="chip"><input type="checkbox" value="fever" class="symptom"> fever</label>
+        <label class="chip"><input type="checkbox" value="headache" class="symptom"> headache</label>
+      </fieldset>
+      <input type="hidden" name="symptoms" id="symptoms">
+
+      <label>Photo (optional)
+        <input name="photo" type="file" accept="image/*" capture="environment" class="input">
+      </label>
+
+      <label>Notes
+        <textarea name="notes" rows="3" class="input" placeholder="Describe what you observed"></textarea>
+      </label>
+
+      <div class="sev">
+        <div class="bar"><div id="sev-bar"></div></div>
+        <div class="muted">Severity preview: <span id="sev-text">0</span> / 10</div>
+      </div>
+
+      <button class="btn primary" type="submit">Submit</button>
+      <p class="muted tiny">This PWA posts to your FastAPI backend at <code id="backend-url"></code></p>
+    </form>
+  </main>
+</body>
+</html>
